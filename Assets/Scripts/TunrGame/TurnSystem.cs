@@ -62,16 +62,16 @@ public class TurnSystem : MonoBehaviour
             // Первое действие
             if (enemyAbilities != null)
             {
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.5f);
                 enemyAbilities.UseAbility("EnemyAttack", player);
-                yield return new WaitForSeconds(3f);
+                yield return new WaitForSeconds(2f);
             }
 
             // Второе действие
             if (enemyAbilities != null)
             {
                 enemyAbilities.UseAbility("EnemyAttack", player);
-                yield return new WaitForSeconds(3f);
+                yield return new WaitForSeconds(2f);
             }
         }
 

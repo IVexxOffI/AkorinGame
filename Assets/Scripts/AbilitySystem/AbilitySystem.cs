@@ -26,7 +26,7 @@ public class AbilitySystem : MonoBehaviour
                     {
                         HealthSystem targetHealth = target.GetComponent<HealthSystem>();
                         return targetHealth != null &&
-                               targetHealth.currentHealth <= (targetHealth.maxHealth * percent / 100f);
+                               targetHealth.currentHealth <= (targetHealth.maxHealth * percent / 25f);
                     }
                 }
                 else if (condition.Contains("targetHP>="))

@@ -1,13 +1,20 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-
+using static System.Collections.IEnumerator;
 public class AttackManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private AbilitySystem abilitySystem;
     [SerializeField] private Animator animator;
     [SerializeField] private Button[] attackButtons;
+    [SerializeField] private float hitFrameTime = 0.72f; // Установите ваше значение
 
+    private IEnumerator DelayedDamage(string abilityName, GameObject target)
+    {
+        yield return new WaitForSeconds(hitFrameTime);
+        abilitySystem.UseAbility(abilityName, target);
+    }
     private void Start()
     {
         // Автоматическая подписка на события
@@ -69,4 +76,5 @@ public class AttackManager : MonoBehaviour
             btn.interactable = false;
         }
     }
+
 }
