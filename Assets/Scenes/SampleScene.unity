@@ -384,6 +384,9 @@ MonoBehaviour:
   onActionUsed:
     m_PersistentCalls:
       m_Calls: []
+  onCooldownsUpdated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!82 &501727147
 AudioSource:
   m_ObjectHideFlags: 0
@@ -493,6 +496,7 @@ GameObject:
   - component: {fileID: 640973318}
   - component: {fileID: 640973317}
   - component: {fileID: 640973316}
+  - component: {fileID: 640973319}
   m_Layer: 5
   m_Name: ExecutAttack
   m_TagString: Untagged
@@ -564,18 +568,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2083855991}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: ExecutAttack
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1746062760}
         m_TargetAssemblyTypeName: HealthSystem, Assembly-CSharp
         m_MethodName: TakeDamage
@@ -587,19 +579,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2083856004}
-        m_TargetAssemblyTypeName: AttackManager, Assembly-CSharp
-        m_MethodName: OnAttackButtonClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+        m_CallState: 0
 --- !u!114 &640973317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -638,6 +618,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 640973314}
   m_CullTransparentMesh: 1
+--- !u!114 &640973319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640973314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f91fb7fdc1be449a6ec2d6067b074a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: Execute
 --- !u!1 &646174300
 GameObject:
   m_ObjectHideFlags: 0
@@ -708,7 +701,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0412\u044B\u043F\u0430\u0434"
+  m_Text: 'Jump
+
+'
 --- !u!222 &646174303
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -933,6 +928,7 @@ GameObject:
   - component: {fileID: 823571050}
   - component: {fileID: 823571049}
   - component: {fileID: 823571048}
+  - component: {fileID: 823571051}
   m_Layer: 5
   m_Name: Rage
   m_TagString: Untagged
@@ -1004,18 +1000,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2083855991}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: RageAttack
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1746062760}
         m_TargetAssemblyTypeName: HealthSystem, Assembly-CSharp
         m_MethodName: TakeDamage
@@ -1024,18 +1008,6 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2083856004}
-        m_TargetAssemblyTypeName: AttackManager, Assembly-CSharp
-        m_MethodName: OnAttackButtonClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1078,6 +1050,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 823571046}
   m_CullTransparentMesh: 1
+--- !u!114 &823571051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823571046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f91fb7fdc1be449a6ec2d6067b074a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: Rage
 --- !u!4 &833228087 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 86c3cef7c0edacc4290add902399f3d6, type: 3}
@@ -1419,11 +1404,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!198 &1224432992 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 210669593322872775, guid: 0bcc4bba69b9832438926176360fb47b, type: 3}
-  m_PrefabInstance: {fileID: 5124964965583120575}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1229749084
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,7 +1474,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u0417\u0430\u043C\u0430\u0445 \u0442\u043E\u043F\u043E\u0440\u043E\u043C\n"
+  m_Text: 'Attack
+
+'
 --- !u!222 &1229749087
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1515,6 +1497,7 @@ GameObject:
   - component: {fileID: 1305306517}
   - component: {fileID: 1305306516}
   - component: {fileID: 1305306515}
+  - component: {fileID: 1305306519}
   m_Layer: 5
   m_Name: AxeAttack
   m_TagString: Untagged
@@ -1586,18 +1569,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2083855991}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: AxeAttack
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1746062760}
         m_TargetAssemblyTypeName: HealthSystem, Assembly-CSharp
         m_MethodName: TakeDamage
@@ -1606,18 +1577,6 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2083856004}
-        m_TargetAssemblyTypeName: AttackManager, Assembly-CSharp
-        m_MethodName: OnAttackButtonClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1660,6 +1619,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305306513}
   m_CullTransparentMesh: 1
+--- !u!114 &1305306519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305306513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f91fb7fdc1be449a6ec2d6067b074a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: Attack
 --- !u!1 &1367851530
 GameObject:
   m_ObjectHideFlags: 0
@@ -1730,7 +1702,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u042F\u0440\u043E\u0441\u0442\u044C"
+  m_Text: Rage
 --- !u!222 &1367851533
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1751,6 +1723,7 @@ GameObject:
   - component: {fileID: 1545322666}
   - component: {fileID: 1545322665}
   - component: {fileID: 1545322664}
+  - component: {fileID: 1545322667}
   m_Layer: 5
   m_Name: Berserker
   m_TagString: Untagged
@@ -1822,18 +1795,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2083855991}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: BerserkerAttack
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1746062760}
         m_TargetAssemblyTypeName: HealthSystem, Assembly-CSharp
         m_MethodName: TakeDamage
@@ -1842,18 +1803,6 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 5
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2083856004}
-        m_TargetAssemblyTypeName: AttackManager, Assembly-CSharp
-        m_MethodName: OnAttackButtonClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1896,6 +1845,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1545322662}
   m_CullTransparentMesh: 1
+--- !u!114 &1545322667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545322662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f91fb7fdc1be449a6ec2d6067b074a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: Jump
 --- !u!1 &1564270332
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,7 +1928,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u041A\u0430\u0437\u043D\u044C"
+  m_Text: Execute
 --- !u!222 &1564270335
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2044,6 +2006,7 @@ GameObject:
   - component: {fileID: 1599926818}
   - component: {fileID: 1599926817}
   - component: {fileID: 1599926816}
+  - component: {fileID: 1599926819}
   m_Layer: 5
   m_Name: NextTurn
   m_TagString: Untagged
@@ -2165,6 +2128,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1599926814}
   m_CullTransparentMesh: 1
+--- !u!114 &1599926819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599926814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f91fb7fdc1be449a6ec2d6067b074a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: 
 --- !u!4 &1658098485 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: b7c9130233229624c9f337d969671325, type: 3}
@@ -2235,9 +2211,11 @@ MonoBehaviour:
   abilities:
   - name: EnemyAttack
     damage: 5
-    cooldown: 0
+    cooldownSteps: 0
     animationTrigger: EnemyAttack
     condition: 
+    procChance: 0
+    currentCooldown: 0
 --- !u!114 &1746062757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2276,6 +2254,10 @@ MonoBehaviour:
   animator: {fileID: 1746062746}
   attackButtons: []
   hitFrameTime: 0.72
+  cooldownColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  availableColor: {r: 1, g: 1, b: 1, a: 1}
+  lockedColor: {r: 1, g: 0, b: 0, a: 1}
+  executeProcChance: 0.15
 --- !u!114 &1746062760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3104,9 +3086,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86c3cef7c0edacc4290add902399f3d6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2083856006}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86c3cef7c0edacc4290add902399f3d6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2083856008}
   m_SourcePrefab: {fileID: 100100000, guid: 86c3cef7c0edacc4290add902399f3d6, type: 3}
 --- !u!1 &2083855989 stripped
 GameObject:
@@ -3173,24 +3152,32 @@ MonoBehaviour:
   abilities:
   - name: Attack
     damage: 1
-    cooldown: 5
+    cooldownSteps: 0
     animationTrigger: AxeAttack
     condition: 
+    procChance: 0
+    currentCooldown: 0
   - name: Execute
     damage: 15
-    cooldown: 0
+    cooldownSteps: 0
     animationTrigger: ExecutAttack
-    condition: 25
-  - name: JumpAndButch
+    condition: 
+    procChance: 15
+    currentCooldown: 0
+  - name: Jump
     damage: 5
-    cooldown: 0
+    cooldownSteps: 2
     animationTrigger: BerserkerAttack
     condition: 
+    procChance: 0
+    currentCooldown: 0
   - name: Rage
     damage: 0
-    cooldown: 0
+    cooldownSteps: 1
     animationTrigger: RageAttack
     condition: 
+    procChance: 0
+    currentCooldown: 0
 --- !u!114 &2083856004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3211,7 +3198,11 @@ MonoBehaviour:
   - {fileID: 823571048}
   - {fileID: 1545322664}
   - {fileID: 1599926816}
-  hitFrameTime: 0.5
+  hitFrameTime: 0
+  cooldownColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  availableColor: {r: 1, g: 1, b: 1, a: 1}
+  lockedColor: {r: 1, g: 0, b: 0, a: 0.53333336}
+  executeProcChance: 0.15
 --- !u!114 &2083856006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3236,28 +3227,6 @@ MonoBehaviour:
   deathDuration: 3
   hitEffect: {fileID: 0}
   hitSound: {fileID: 8300000, guid: b3dc4cfcc99aba745a73c05c0764a279, type: 3}
---- !u!114 &2083856008
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2083855989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 933496ecd3a602a4ea9156432d501bfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bloodEffectPrefab: {fileID: 1224432992}
-  effectSize: 5
-  bloodDropSpeed: 3
-  effectDuration: 1
-  spawnDelay: 0.5
-  spawnOffset: {x: 0, y: 1, z: 0}
-  useGravity: 1
-  gravityModifier: 1.5
-  shapeType: 0
-  shapeRadius: 0.1
 --- !u!1 &2139178299
 GameObject:
   m_ObjectHideFlags: 0

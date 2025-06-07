@@ -12,12 +12,13 @@ public class TurnSystem : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private int actionsPerTurn = 2;
     private int actionsRemaining;
-    [SerializeField] private Button endTurnButton; // Кнопка завершения хода
+    [SerializeField] private Button endTurnButton;
 
     [Header("Events")]
     public UnityEvent onPlayerTurnStart;
     public UnityEvent onEnemyTurnStart;
-    public UnityEvent onActionUsed; // Событие при использовании действия
+    public UnityEvent onActionUsed;
+    public UnityEvent onCooldownsUpdated; // Новое событие для обновления UI кулдаунов
 
     private void Awake()
     {
@@ -38,6 +39,9 @@ public class TurnSystem : MonoBehaviour
         endTurnButton.interactable = true;
         Debug.Log($"Player turn started. Actions left: {actionsRemaining}");
         onPlayerTurnStart.Invoke();
+
+        // Обновляем UI кулдаунов в начале хода
+        UpdateAllCooldowns();
     }
 
     public void StartEnemyTurn()
@@ -58,6 +62,7 @@ public class TurnSystem : MonoBehaviour
         if (enemy != null && player != null)
         {
             AbilitySystem enemyAbilities = enemy.GetComponent<AbilitySystem>();
+            AbilitySystem playerAbilities = player.GetComponent<AbilitySystem>();
 
             // Первое действие
             if (enemyAbilities != null)
@@ -73,6 +78,12 @@ public class TurnSystem : MonoBehaviour
                 enemyAbilities.UseAbility("EnemyAttack", player);
                 yield return new WaitForSeconds(2f);
             }
+
+            // Обновляем кулдауны врага после его хода
+            if (enemyAbilities != null)
+            {
+                enemyAbilities.OnTurnEnd();
+            }
         }
 
         StartPlayerTurn();
@@ -81,9 +92,9 @@ public class TurnSystem : MonoBehaviour
     public bool UsePlayerAction()
     {
         if (currentState != BattleState.PlayerTurn) return false;
+        if (actionsRemaining <= 0) return false;
 
         actionsRemaining--;
-        Debug.Log($"Action used. Remaining: {actionsRemaining}");
         onActionUsed.Invoke();
 
         if (actionsRemaining <= 0)
@@ -105,7 +116,33 @@ public class TurnSystem : MonoBehaviour
 
     private void EndPlayerTurn()
     {
+        // Обновляем кулдауны игрока перед завершением хода
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            AbilitySystem playerAbilities = player.GetComponent<AbilitySystem>();
+            if (playerAbilities != null)
+            {
+                playerAbilities.OnTurnEnd();
+                UpdateAllCooldowns();
+            }
+        }
+
         StartEnemyTurn();
+    }
+
+    // Обновляет кулдауны всех способностей и вызывает событие для UI
+    private void UpdateAllCooldowns()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            AbilitySystem playerAbilities = player.GetComponent<AbilitySystem>();
+            if (playerAbilities != null)
+            {
+                onCooldownsUpdated.Invoke();
+            }
+        }
     }
 
     public int GetRemainingActions()

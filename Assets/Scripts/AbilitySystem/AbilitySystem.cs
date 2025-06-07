@@ -8,57 +8,81 @@ public class AbilitySystem : MonoBehaviour
     {
         public string name;
         public int damage;
-        public float cooldown;
+        [Tooltip("Количество ходов на кулдауне")]
+        public int cooldownSteps = 1;
         public string animationTrigger;
-        public string condition; // Например: "targetHP<=25"
+
+        [Tooltip("Условие для использования (например: targetHP<=25)")]
+        public string condition;
+
+        [Tooltip("Шанс срабатывания вне условий (0-100)")]
+        [Range(0, 100)] public float procChance = 0f;
+
+        [HideInInspector] public int currentCooldown = 0;
 
         public bool CanExecute(GameObject target)
         {
+            // Проверка кулдауна
+            if (currentCooldown > 0)
+            {
+                Debug.Log($"{name} на кулдауне ({currentCooldown} ходов осталось)");
+                return false;
+            }
+
+            // Проверка на прок (случайное срабатывание)
+            if (procChance > 0 && Random.Range(0f, 100f) <= procChance)
+            {
+                Debug.Log($"Способность {name} сработала по прок-эффекту (шанс {procChance}%)");
+                return true;
+            }
+
             if (string.IsNullOrEmpty(condition)) return true;
 
             try
             {
+                HealthSystem targetHealth = target.GetComponent<HealthSystem>();
+                if (targetHealth == null) return false;
+
                 if (condition.Contains("targetHP<="))
                 {
-                    // Извлекаем число после "<="
-                    string[] parts = condition.Split(new string[] { "<=" }, System.StringSplitOptions.None);
-                    if (parts.Length == 2 && float.TryParse(parts[1], out float percent))
-                    {
-                        HealthSystem targetHealth = target.GetComponent<HealthSystem>();
-                        return targetHealth != null &&
-                               targetHealth.currentHealth <= (targetHealth.maxHealth * percent / 25f);
-                    }
+                    float percent = float.Parse(condition.Replace("targetHP<=", ""));
+                    float threshold = targetHealth.maxHealth * (percent / 100f);
+                    return targetHealth.currentHealth <= threshold;
                 }
                 else if (condition.Contains("targetHP>="))
                 {
-                    // Аналогично для ">="
-                    string[] parts = condition.Split(new string[] { ">=" }, System.StringSplitOptions.None);
-                    if (parts.Length == 2 && float.TryParse(parts[1], out float percent))
-                    {
-                        HealthSystem targetHealth = target.GetComponent<HealthSystem>();
-                        return targetHealth != null &&
-                               targetHealth.currentHealth >= (targetHealth.maxHealth * percent / 100f);
-                    }
+                    float percent = float.Parse(condition.Replace("targetHP>=", ""));
+                    float threshold = targetHealth.maxHealth * (percent / 100f);
+                    return targetHealth.currentHealth >= threshold;
                 }
-
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"Invalid condition format: {condition}. Error: {e.Message}");
+                Debug.LogError($"Ошибка в условии: {condition}. Error: {e.Message}");
                 return false;
             }
 
             return false;
         }
-
     }
 
     public List<Ability> abilities = new List<Ability>();
 
+    // Вызывается в конце каждого хода
+    public void OnTurnEnd()
+    {
+        foreach (Ability ability in abilities)
+        {
+            if (ability.currentCooldown > 0)
+            {
+                ability.currentCooldown--;
+                Debug.Log($"{ability.name} кулдаун уменьшен до {ability.currentCooldown}");
+            }
+        }
+    }
+
     public void UseAbility(string abilityName, GameObject target)
     {
-        Debug.Log($"Попытка использовать способность: {abilityName} на {target.name}");
-
         Ability ability = abilities.Find(a => a.name == abilityName);
         if (ability == null)
         {
@@ -66,38 +90,54 @@ public class AbilitySystem : MonoBehaviour
             return;
         }
 
-        Debug.Log($"Условие для способности: {ability.condition}");
-        if (ability.CanExecute(target))
+        if (ability.CanExecute(target) || RandomProcCheck(ability))
         {
-            Debug.Log("Условие выполнено, применяем способность");
-
-            Animator animator = GetComponent<Animator>();
-            if (animator != null)
-            {
-                Debug.Log($"Запуск анимации: {ability.animationTrigger}");
-                animator.SetTrigger(ability.animationTrigger);
-            }
-            else
-            {
-                Debug.LogError("Animator не найден!");
-            }
-
-            HealthSystem targetHealth = target.GetComponent<HealthSystem>();
-            if (targetHealth != null)
-            {
-                Debug.Log($"Нанесение урона: {ability.damage}");
-                targetHealth.TakeDamage(ability.damage);
-            }
-            else
-            {
-                Debug.LogError("HealthSystem не найден у цели!");
-            }
+            ExecuteAbility(ability, target);
+            // Устанавливаем кулдаун
+            ability.currentCooldown = ability.cooldownSteps;
+            Debug.Log($"Установлен кулдаун {ability.cooldownSteps} ходов для {ability.name}");
         }
         else
         {
-            Debug.Log("Условие не выполнено, способность не применена");
+            Debug.Log($"Условия для {abilityName} не выполнены");
+        }
+    }
+
+    private bool RandomProcCheck(Ability ability)
+    {
+        if (ability.procChance <= 0) return false;
+
+        bool procSuccess = Random.Range(0f, 100f) <= ability.procChance;
+        if (procSuccess)
+        {
+            Debug.Log($"Сработал прок-эффект для {ability.name} ({ability.procChance}% шанс)");
+        }
+        return procSuccess;
+    }
+
+    private void ExecuteAbility(Ability ability, GameObject target)
+    {
+        Debug.Log($"Используем способность: {ability.name}");
+
+        // Анимация
+        Animator animator = GetComponent<Animator>();
+        if (animator != null && !string.IsNullOrEmpty(ability.animationTrigger))
+        {
+            animator.SetTrigger(ability.animationTrigger);
         }
 
+        // Нанесение урона
+        HealthSystem targetHealth = target.GetComponent<HealthSystem>();
+        if (targetHealth != null)
+        {
+            targetHealth.TakeDamage(ability.damage);
+        }
+    }
+
+    // Для отладки (можно вызвать из Inspector)
+    public void DebugReduceCooldowns()
+    {
+        OnTurnEnd();
     }
 
 }
