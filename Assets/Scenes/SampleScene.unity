@@ -545,7 +545,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_NormalColor: {r: 0.6792453, g: 0.0032039948, b: 0.0032039948, a: 0.5803922}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1011,7 +1011,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
+        m_CallState: 0
 --- !u!114 &823571049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1580,7 +1580,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
+        m_CallState: 0
 --- !u!114 &1305306516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1806,7 +1806,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
+        m_CallState: 0
 --- !u!114 &1545322665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2282,6 +2282,13 @@ MonoBehaviour:
   deathDuration: 3
   hitEffect: {fileID: 0}
   hitSound: {fileID: 8300000, guid: b3dc4cfcc99aba745a73c05c0764a279, type: 3}
+  deathSound: {fileID: 0}
+  componentsToDisable:
+  - {fileID: 1746062753}
+  collidersToDisable: []
+  objectsToDisable:
+  - {fileID: 0}
+  objectsToEnable: []
 --- !u!1001 &1982657374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3151,21 +3158,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilities:
   - name: Attack
-    damage: 1
+    damage: 5
     cooldownSteps: 0
     animationTrigger: AxeAttack
     condition: 
     procChance: 0
     currentCooldown: 0
   - name: Execute
-    damage: 15
+    damage: 25
     cooldownSteps: 0
     animationTrigger: ExecutAttack
     condition: 
-    procChance: 15
+    procChance: 10
     currentCooldown: 0
   - name: Jump
-    damage: 5
+    damage: 10
     cooldownSteps: 2
     animationTrigger: BerserkerAttack
     condition: 
@@ -3202,7 +3209,7 @@ MonoBehaviour:
   cooldownColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   availableColor: {r: 1, g: 1, b: 1, a: 1}
   lockedColor: {r: 1, g: 0, b: 0, a: 0.53333336}
-  executeProcChance: 0.15
+  executeProcChance: 0.1
 --- !u!114 &2083856006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3227,6 +3234,11 @@ MonoBehaviour:
   deathDuration: 3
   hitEffect: {fileID: 0}
   hitSound: {fileID: 8300000, guid: b3dc4cfcc99aba745a73c05c0764a279, type: 3}
+  deathSound: {fileID: 0}
+  componentsToDisable: []
+  collidersToDisable: []
+  objectsToDisable: []
+  objectsToEnable: []
 --- !u!1 &2139178299
 GameObject:
   m_ObjectHideFlags: 0

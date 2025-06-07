@@ -77,10 +77,11 @@ public class TurnSystem : MonoBehaviour
             {
                 enemyAbilities.UseAbility("EnemyAttack", player);
                 yield return new WaitForSeconds(2f);
+                
             }
-
+            
             // Обновляем кулдауны врага после его хода
-            if (enemyAbilities != null)
+            if (enemyAbilities != null) ;
             {
                 enemyAbilities.OnTurnEnd();
             }

@@ -15,22 +15,28 @@ public class HealthSystem : MonoBehaviour
     [SerializeField] private Animator characterAnimator;
     [SerializeField] private string damageTrigger = "TakeDamage";
     [SerializeField] private string deathTrigger = "Die";
-    [Tooltip("Delay before playing damage animation")]
     [SerializeField] private float damageAnimationDelay = 0.5f;
-    [Tooltip("How long damage animation lasts")]
     [SerializeField] private float damageDuration = 0.5f;
-    [Tooltip("Delay before playing death animation")]
     [SerializeField] private float deathAnimationDelay = 0.7f;
-    [Tooltip("How long death animation lasts before destroying object")]
     [SerializeField] private float deathDuration = 5f;
 
     [Header("Effects")]
     [SerializeField] private ParticleSystem hitEffect;
     [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioClip deathSound;
+
+    [Header("Death Settings")]
+    [SerializeField] private MonoBehaviour[] componentsToDisable;
+    [SerializeField] private Collider[] collidersToDisable;
+    [SerializeField] private GameObject[] objectsToDisable;
+    [SerializeField] private GameObject[] objectsToEnable;
 
     private bool isDead;
     private bool isPlayingDamageAnimation;
     private float damageAnimationEndTime;
+
+    // Публичное свойство для проверки смерти
+    public bool IsDead => isDead;
 
     private void Awake()
     {
@@ -45,7 +51,6 @@ public class HealthSystem : MonoBehaviour
 
     private void Update()
     {
-        // Сбрасываем флаг анимации урона по истечении времени
         if (isPlayingDamageAnimation && Time.time >= damageAnimationEndTime)
         {
             isPlayingDamageAnimation = false;
@@ -62,7 +67,6 @@ public class HealthSystem : MonoBehaviour
         OnDamageTaken?.Invoke(damage);
         UpdateHealthUI();
 
-        // Запускаем анимацию урона с задержкой
         Invoke(nameof(PlayDamageSequence), damageAnimationDelay);
 
         if (currentHealth <= 0)
@@ -99,25 +103,70 @@ public class HealthSystem : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
+        // Анимация смерти
         if (characterAnimator != null && !string.IsNullOrEmpty(deathTrigger))
         {
             characterAnimator.SetTrigger(deathTrigger);
         }
 
-        DisableCharacterComponents();
+        // Звук смерти
+        if (deathSound != null)
+        {
+            AudioSource.PlayClipAtPoint(deathSound, transform.position);
+        }
+
+        // Отключаем все компоненты
+        DisableComponents();
+
+        // Управляем объектами
+        ToggleObjects();
+
+        // Событие смерти
         OnDeath?.Invoke();
+
+        // Уничтожаем объект
         Destroy(gameObject, deathDuration);
     }
 
-    private void DisableCharacterComponents()
+    private void DisableComponents()
     {
-        var collider = GetComponent<Collider>();
-        if (collider != null) collider.enabled = false;
+        // Отключаем коллайдеры
+        foreach (var collider in collidersToDisable)
+        {
+            if (collider != null) collider.enabled = false;
+        }
 
+        // Отключаем физику
         var rb = GetComponent<Rigidbody>();
         if (rb != null) rb.isKinematic = true;
 
-        // Отключаем другие компоненты, если нужно
+        // Отключаем указанные компоненты
+        foreach (var component in componentsToDisable)
+        {
+            if (component != null) component.enabled = false;
+        }
+
+        // Автоматически отключаем часто используемые компоненты
+        var abilitySystem = GetComponent<AbilitySystem>();
+        if (abilitySystem != null) abilitySystem.enabled = false;
+
+        var attackManager = GetComponent<AttackManager>();
+        if (attackManager != null) attackManager.enabled = false;
+    }
+
+    private void ToggleObjects()
+    {
+        // Отключаем объекты
+        foreach (var obj in objectsToDisable)
+        {
+            if (obj != null) obj.SetActive(false);
+        }
+
+        // Включаем объекты
+        foreach (var obj in objectsToEnable)
+        {
+            if (obj != null) obj.SetActive(true);
+        }
     }
 
     public void Heal(int amount)
