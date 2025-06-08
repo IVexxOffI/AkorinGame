@@ -497,6 +497,7 @@ GameObject:
   - component: {fileID: 640973317}
   - component: {fileID: 640973316}
   - component: {fileID: 640973319}
+  - component: {fileID: 640973320}
   m_Layer: 5
   m_Name: ExecutAttack
   m_TagString: Untagged
@@ -631,6 +632,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   abilityName: Execute
+--- !u!114 &640973320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 640973314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c933f9eaea257504089c86012657b5f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  executeButton: {fileID: 640973316}
+  enemyHealthSystem: {fileID: 1746062760}
+  attackManager: {fileID: 2083856004}
+  executeThreshold: 0.1
+  availableColor:
+    r: 0.8
+    g: 0.2
+    b: 0.2
+    a: 1
+  defaultColor:
+    r: 1
+    g: 1
+    b: 1
+    a: 1
 --- !u!1 &646174300
 GameObject:
   m_ObjectHideFlags: 0
@@ -3169,7 +3196,7 @@ MonoBehaviour:
     cooldownSteps: 0
     animationTrigger: ExecutAttack
     condition: 
-    procChance: 10
+    procChance: 0
     currentCooldown: 0
   - name: Jump
     damage: 10
@@ -3209,7 +3236,7 @@ MonoBehaviour:
   cooldownColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   availableColor: {r: 1, g: 1, b: 1, a: 1}
   lockedColor: {r: 1, g: 0, b: 0, a: 0.53333336}
-  executeProcChance: 0.1
+  executeProcChance: 0.15
 --- !u!114 &2083856006
 MonoBehaviour:
   m_ObjectHideFlags: 0

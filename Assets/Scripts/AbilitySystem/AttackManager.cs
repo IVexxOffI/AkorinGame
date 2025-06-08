@@ -12,7 +12,7 @@ public class AttackManager : MonoBehaviour
     [SerializeField] private Color cooldownColor = Color.gray;
     [SerializeField] private Color availableColor = Color.white;
     [SerializeField] private Color lockedColor = new Color(0.5f, 0, 0, 0.5f); // Темно-красный с прозрачностью
-
+                                                                              // Добавьте в начало класса AttackManager:
     [Header("Execute Settings")]
     [SerializeField][Range(0, 1)] private float executeProcChance = 0.15f; // 15% шанс
     private bool isExecuteAvailable = false;
@@ -37,12 +37,10 @@ public class AttackManager : MonoBehaviour
 
     public void AttemptAttack(string abilityName)
     {
-        // Проверяем возможность разблокировки Execute
         if (abilityName != "Execute" && Random.value <= executeProcChance)
         {
             isExecuteAvailable = true;
             Debug.Log("Execute временно разблокирована!");
-            UpdateButtonsState();
         }
 
         // Основная логика атаки
@@ -106,11 +104,10 @@ public class AttackManager : MonoBehaviour
 
     private bool CheckAbilityConditions(AbilitySystem.Ability ability, GameObject target)
     {
-        // Для Execute проверяем либо стандартное условие, либо временный доступ
         if (ability.name == "Execute")
         {
             HealthSystem health = target.GetComponent<HealthSystem>();
-            return health != null && (isExecuteAvailable || health.currentHealth <= health.maxHealth * 0.25f);
+            return health != null && (isExecuteAvailable || health.currentHealth <= health.maxHealth * 0.25f); // Исправили на 0.25f
         }
 
         // Для остальных способностей - стандартная проверка
